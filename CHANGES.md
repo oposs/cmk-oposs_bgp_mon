@@ -8,11 +8,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### New
-- Each release now also goes to the Checkmk Exchange (exchange.checkmk.com), where this release creates the package "OPOSS BGP Monitor". It shows there once Checkmk has reviewed it.
 
 ### Changed
 
 ### Fixed
+
+## 1.4.0 - 2026-12-09
+
+### New
+
+- Each release now also goes to the Checkmk Exchange (exchange.checkmk.com), where this release creates the package "OPOSS BGP Monitor". It shows there once Checkmk has reviewed it.
 
 ## 1.3.2 - 2026-11-12
 ### Fixed
