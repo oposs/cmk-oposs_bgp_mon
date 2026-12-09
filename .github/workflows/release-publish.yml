@@ -37,3 +37,17 @@ jobs:
       release_id: ${{ needs.publish.outputs.release_id }}
       tag: ${{ needs.publish.outputs.tag }}
       head: ${{ needs.publish.outputs.head }}
+
+  # After finalize: an Exchange failure leaves the GitHub release published (D42).
+  checkmk-exchange:
+    needs: [publish, finalize]
+    if: needs.publish.outputs.release_id != ''
+    uses: oposs/repo-infra/.github/workflows/ri-publish-checkmk-exchange.yml@feat/checkmk-exchange
+    permissions:
+      contents: read
+    with:
+      release_id: ${{ needs.publish.outputs.release_id }}
+      head: ${{ needs.publish.outputs.head }}
+    secrets:
+      CHECKMK_EXCHANGE_REMEMBER: ${{ secrets.CHECKMK_EXCHANGE_REMEMBER }}
+      CHECKMK_EXCHANGE_TOTP: ${{ secrets.CHECKMK_EXCHANGE_TOTP }}

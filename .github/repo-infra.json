@@ -16,5 +16,6 @@
   ],
   "release_assets": [
     "oposs_bgp_mon-*.mkp"
-  ]
+  ],
+  "checkmk_exchange_icon": "Networking"
 }
