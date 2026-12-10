@@ -42,7 +42,7 @@ jobs:
   checkmk-exchange:
     needs: [publish, finalize]
     if: needs.publish.outputs.release_id != ''
-    uses: oposs/repo-infra/.github/workflows/ri-publish-checkmk-exchange.yml@feat/checkmk-exchange
+    uses: oposs/repo-infra/.github/workflows/ri-publish-checkmk-exchange.yml@v2
     permissions:
       contents: read
     with:
