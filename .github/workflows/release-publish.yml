@@ -41,7 +41,7 @@ jobs:
   # After finalize: an Exchange failure leaves the GitHub release published (D42).
   checkmk-exchange:
     needs: [publish, finalize]
-    if: needs.publish.outputs.release_id != ''
+    if: needs.publish.outputs.release_id != '' && needs.publish.outputs.checkmk_exchange != 'false'
     uses: oposs/repo-infra/.github/workflows/ri-publish-checkmk-exchange.yml@v2
     permissions:
       contents: read
