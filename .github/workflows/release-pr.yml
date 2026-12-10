@@ -36,6 +36,12 @@ on:
           - bugfix
           - feature
           - major
+      # D42: the default is this plugin's own choice; false keeps it off the
+      # Exchange unless a release ticks the box.
+      checkmk_exchange:
+        description: Upload to the Checkmk Exchange
+        type: boolean
+        default: true
 
 concurrency:
   group: release
@@ -103,3 +109,4 @@ jobs:
       date: ${{ needs.prepare.outputs.date }}
       head: ${{ needs.prepare.outputs.head }}
       base: ${{ needs.prepare.outputs.base }}
+      checkmk_exchange: ${{ inputs.checkmk_exchange }}
